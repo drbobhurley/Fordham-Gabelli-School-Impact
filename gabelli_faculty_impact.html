@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faculty Impact Assessment — Gabelli School of Business, Fordham University</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+  :root {
+    --navy:       #1a2e4a;
+    --blue:       #2557a7;
+    --blue-light: #e8f0fb;
+    --ink:        #1c1c1e;
+    --mid:        #4a5568;
+    --muted:      #718096;
+    --rule:       #d1dae8;
+    --bg:         #f9fafb;
+    --white:      #ffffff;
+    --gold:       #b8920a;
+    --gold-light: #fdf7e3;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── MASTHEAD ── */
+  .masthead {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold) 0%, var(--blue) 50%, var(--gold) 100%);
+  }
+  .masthead-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 64px 40px 56px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+  .masthead-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .masthead h1 {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .masthead-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  .masthead-meta {
+    text-align: right;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    line-height: 1.9;
+    font-weight: 300;
+    white-space: nowrap;
+  }
+  .masthead-meta strong {
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+
+  /* ── NAV ── */
+  .report-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .report-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 0;
+  }
+  .report-nav a {
+    display: block;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .report-nav a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+  .report-nav a.active { color: var(--navy); border-bottom-color: var(--navy); }
+
+  /* ── LAYOUT ── */
+  .page-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    padding-top: 64px;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--blue);
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+  .section-label.gold { background: var(--gold); }
+  .section-label.navy { background: var(--navy); }
+
+  .section-title {
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .section-deck {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 36px;
+    line-height: 1.75;
+  }
+  .section-rule {
+    height: 1px;
+    background: var(--rule);
+    margin-bottom: 40px;
+  }
+
+  /* ── METHODOLOGY GRID ── */
+  .method-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 40px;
+  }
+  .method-card {
+    background: var(--white);
+    padding: 28px 32px;
+  }
+  .method-card h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .method-card p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+  .method-card .metric-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .method-card .metric-list li {
+    font-size: 13px;
+    color: var(--mid);
+    padding: 5px 0;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+  }
+  .method-card .metric-list li:last-child { border-bottom: none; }
+  .method-card .metric-list li::before {
+    content: '→';
+    color: var(--blue);
+    font-size: 11px;
+    flex-shrink: 0;
+  }
+
+  /* ── CITATION TABLE ── */
+  .citation-table-wrap { overflow-x: auto; margin-bottom: 12px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  thead tr {
+    background: var(--navy);
+    color: var(--white);
+  }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  tbody tr:nth-child(even) { background: var(--bg); }
+  tbody tr:hover { background: var(--blue-light); transition: background 0.1s; }
+  tbody td {
+    padding: 14px 16px;
+    vertical-align: top;
+    color: var(--mid);
+    line-height: 1.55;
+  }
+  tbody td:first-child { color: var(--muted); font-size: 12px; font-weight: 500; text-align: center; }
+  .faculty-name {
+    font-weight: 600;
+    color: var(--navy);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .faculty-title {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .citation-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+
+  /* ── TIER CARDS ── */
+  .tier-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 40px;
+  }
+  .tier-card {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 180px 1fr;
+  }
+  .tier-label {
+    padding: 28px 24px;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+  }
+  .tier-label .tier-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 4px;
+  }
+  .tier-label .tier-range {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    line-height: 1.3;
+  }
+  .tier-body {
+    padding: 24px 28px;
+  }
+  .tier-body h4 {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .tier-body p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    border-left: 4px solid var(--blue);
+    background: var(--blue-light);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .callout.gold-callout {
+    border-left-color: var(--gold);
+    background: var(--gold-light);
+  }
+  .callout h4 {
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .callout p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── PRACTICE TABLE ── */
+  .practice-card {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    margin-bottom: 1px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+  .practice-who {
+    padding: 28px 24px;
+    border-right: 1px solid var(--rule);
+    background: var(--bg);
+  }
+  .practice-who .pw-rank {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    color: var(--rule);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .practice-who h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .practice-who .pw-area {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .practice-body {
+    padding: 24px 28px;
+  }
+  .practice-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 24px;
+    margin-bottom: 16px;
+  }
+  .pm-item h5 {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .pm-item p {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.55;
+  }
+  .practice-verdict {
+    background: var(--navy);
+    color: var(--white);
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 4px;
+  }
+  .practice-verdict strong {
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  /* ── GAP TABLE ── */
+  .gap-table tbody td:nth-child(3) {
+    font-weight: 500;
+    color: var(--blue);
+  }
+
+  /* ── FINDINGS ── */
+  .findings-list {
+    counter-reset: findings;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 40px;
+  }
+  .findings-list li {
+    background: var(--white);
+    padding: 24px 28px 24px 80px;
+    position: relative;
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.75;
+    counter-increment: findings;
+  }
+  .findings-list li::before {
+    content: counter(findings);
+    position: absolute;
+    left: 28px;
+    top: 24px;
+    font-family: 'EB Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--rule);
+    line-height: 1;
+  }
+  .findings-list li strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ── FOOTER ── */
+  .report-footer {
+    background: var(--navy);
+    padding: 40px;
+    margin-top: 80px;
+  }
+  .report-footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .report-footer h4 {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 12px;
+  }
+  .report-footer p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .masthead-inner { grid-template-columns: 1fr; gap: 16px; }
+    .masthead-meta { text-align: left; }
+    .page-body { padding: 0 20px 60px; }
+    .method-grid { grid-template-columns: 1fr; }
+    .tier-card { grid-template-columns: 1fr; }
+    .tier-label { padding: 16px 20px; flex-direction: row; align-items: center; gap: 16px; }
+    .practice-card { grid-template-columns: 1fr; }
+    .practice-who { border-right: none; border-bottom: 1px solid var(--rule); }
+    .practice-metrics { grid-template-columns: 1fr; }
+    .report-footer-inner { grid-template-columns: 1fr; }
+    .report-nav-inner { overflow-x: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <div class="masthead-eyebrow">Independent Assessment · June 2026</div>
+      <h1>Faculty Impact Assessment<br>Gabelli School of Business</h1>
+      <p class="masthead-sub">Fordham University &nbsp;·&nbsp; Scholarly Impact &amp; Impact on Business Practice</p>
+    </div>
+    <div class="masthead-meta">
+      <strong>Data Sources</strong>
+      Google Scholar<br>
+      ResearchGate<br>
+      Harvard Business Review<br>
+      MIT Sloan Mgmt Review<br>
+      Wall Street Journal<br>
+      Financial Times
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="report-nav" aria-label="Report sections">
+  <div class="report-nav-inner">
+    <a href="#methodology">Methodology</a>
+    <a href="#report1">Report 1: Scholarly Impact</a>
+    <a href="#report2">Report 2: Practice Impact</a>
+    <a href="#conclusions">Conclusions</a>
+  </div>
+</nav>
+
+<main class="page-body">
+
+  <!-- ── METHODOLOGY ── -->
+  <section class="section" id="methodology">
+    <div class="section-label navy">Methodology</div>
+    <h2 class="section-title">Two Reports. Two Different Questions.</h2>
+    <p class="section-deck">Scholarly impact and practice impact are genuinely different dimensions that require different measures. A highly cited academic may have limited direct influence on how managers behave; a practitioner-oriented professor may shape thousands of executives without generating many academic citations. This assessment treats them separately.</p>
+    <div class="section-rule"></div>
+    <div class="method-grid">
+      <div class="method-card">
+        <h3>Report 1 — Scholarly Impact</h3>
+        <p>Measured using <strong>total Google Scholar citations</strong>, the most comprehensive and publicly accessible academic citation database. Google Scholar captures citations across disciplines including journals, books, conference papers, and working papers.</p>
+        <ul class="metric-list">
+          <li>Total citations (primary metric)</li>
+          <li>Data retrieved June 2026 from public profiles</li>
+          <li>Faculty without public profiles may be underrepresented</li>
+          <li>Cross-field comparisons should be made with caution — citation rates vary by discipline</li>
+        </ul>
+      </div>
+      <div class="method-card">
+        <h3>Report 2 — Impact on Practice</h3>
+        <p>Measured using five objective, publicly verifiable proxies for how much a faculty member's ideas have changed what business people actually do.</p>
+        <ul class="metric-list">
+          <li>Publications in practitioner outlets (HBR, MIT Sloan, WSJ, FT)</li>
+          <li>Executive education reach — direct delivery to sitting executives</li>
+          <li>Corporate consulting footprint</li>
+          <li>Books adopted by practitioners; bestseller status; CEO endorsements</li>
+          <li>Media coverage in business press; awards from practitioner bodies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── REPORT 1 ── -->
+  <section class="section" id="report1">
+    <div class="section-label">Report 1</div>
+    <h2 class="section-title">Scholarly Impact: Faculty by Google Scholar Citations</h2>
+    <p class="section-deck">Rankings by total Google Scholar citations, the standard measure of scholarly influence. Data retrieved June 2026 from publicly available profiles. Note: Robert F. Hurley's profile became public during the preparation of this report.</p>
+    <div class="section-rule"></div>
+
+    <div class="citation-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:50px">#</th>
+            <th>Faculty</th>
+            <th>Area</th>
+            <th>Citations</th>
+            <th>Research Focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td><span class="faculty-name">Iftekhar Hasan</span><span class="faculty-title">University Professor; E. Gerald Corrigan Chair in Finance</span></td>
+            <td>Finance &amp; Business Economics</td>
+            <td><span class="citation-count">~39,900</span></td>
+            <td>Financial institutions, corporate finance, capital markets, emerging economies. 325+ publications, 16 books. Managing Editor, <em>Journal of Financial Stability</em>.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td><span class="faculty-name">Robert F. Hurley</span><span class="faculty-title">Professor of Management Systems</span></td>
+            <td>Management Systems</td>
+            <td><span class="citation-count">15,646</span></td>
+            <td>Organizational trust, innovation, leadership. Landmark 2006 HBR article "The Decision to Trust" generated citations across management, psychology, public health, and finance.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td><span class="faculty-name">Lerzan Aksoy</span><span class="faculty-title">Dean; George N. Jean Ph.D. Chair; Professor of Marketing</span></td>
+            <td>Marketing</td>
+            <td><span class="citation-count">~12,600</span></td>
+            <td>Customer satisfaction, customer loyalty, social innovation, ESG. 70+ journal articles, NY Times bestselling author.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td><span class="faculty-name">Wullianallur "R.P." Raghupathi</span><span class="faculty-title">Professor of Information Technology</span></td>
+            <td>Information Technology &amp; Operations</td>
+            <td><span class="citation-count">~10,800</span></td>
+            <td>Health IT, analytics &amp; data science, AI, deep learning. Research cited across information systems, public health, and data science literatures.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td><span class="faculty-name">Eun-Hee Kim</span><span class="faculty-title">Associate Professor of Strategy</span></td>
+            <td>Strategy</td>
+            <td><span class="citation-count">~2,500</span></td>
+            <td>Corporate strategy, sustainability, green technology, energy policy, social media and firm behavior.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td><span class="faculty-name">Apostolos Filippas</span><span class="faculty-title">Assistant Professor</span></td>
+            <td>Information Technology &amp; Operations</td>
+            <td><span class="citation-count">~2,200</span></td>
+            <td>Market design, economics of technology, online platforms. High citations relative to career stage; trajectory suggests rising future impact.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px; color:var(--muted); margin-bottom:40px; font-style:italic;">Figures rounded. Faculty without public Google Scholar profiles are not represented and may have significant scholarly impact not captured here. Gabelli School has approximately 130 full-time faculty.</p>
+
+    <h3 style="font-family:'EB Garamond',serif; font-size:1.3rem; color:var(--navy); margin-bottom:20px;">Citation Tier Analysis</h3>
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div class="tier-label">
+          <div class="tier-name">Tier 1</div>
+          <div class="tier-range">Global Elite<br>&gt;15,000 citations</div>
+        </div>
+        <div class="tier-body">
+          <h4>Iftekhar Hasan &amp; Robert F. Hurley</h4>
+          <p>Hasan's ~39,900 citations are competitive with top finance scholars at any institution globally. He holds Fordham's title of University Professor — its highest academic designation. Hurley's 15,646 citations place him in an elite tier within management and organizational behavior, driven by foundational work on trust that has been cited across disciplines from marketing to public health to finance. Notably, Hurley's Google Scholar profile was not previously public; these figures represent newly accessible data.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-label">
+          <div class="tier-name">Tier 2</div>
+          <div class="tier-range">Highly Influential<br>10,000–15,000</div>
+        </div>
+        <div class="tier-body">
+          <h4>Lerzan Aksoy &amp; W. Raghupathi</h4>
+          <p>Aksoy's citations reflect sustained influence in services marketing and customer loyalty research, with work spanning two decades and multiple practitioner crossover publications. Raghupathi's citation count reflects the broad applicability of his health IT and analytics work, cited across information systems, public health, and data science literatures — unusual breadth for a single scholar.</p>
+        </div>
+      </div>
+      <div class="tier-card">
+        <div class="tier-label">
+          <div class="tier-name">Tier 3</div>
+          <div class="tier-range">Strong Contributors<br>1,000–5,000</div>
+        </div>
+        <div class="tier-body">
+          <h4>Eun-Hee Kim &amp; Apostolos Filippas</h4>
+          <p>Kim and Filippas represent a strong mid-career cohort. Kim's sustainability and green technology research has grown steadily in relevance as ESG has become central to corporate strategy. Filippas's work on online platforms and market design is highly cited relative to his career stage, suggesting significant future trajectory.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <h4>Methodological note on cross-field comparisons</h4>
+      <p>Citation counts vary significantly by discipline. Finance and information systems scholars typically accumulate more citations than management, strategy, or accounting researchers — partly due to larger author pools and faster publication cycles. Hasan's dominance partly reflects the scale of the global finance literature, not just the quality of his work relative to colleagues in other fields.</p>
+    </div>
+  </section>
+
+  <!-- ── REPORT 2 ── -->
+  <section class="section" id="report2">
+    <div class="section-label gold">Report 2</div>
+    <h2 class="section-title">Impact on Business Practice: Who Has Changed What Managers Do</h2>
+    <p class="section-deck">Practice impact asks a different question: which faculty have most directly changed how business people think and act? The measures here are less precise than citation counts but more relevant to real-world organizational influence.</p>
+    <div class="section-rule"></div>
+
+    <!-- Hurley -->
+    <div class="practice-card">
+      <div class="practice-who">
+        <div class="pw-rank">01</div>
+        <h3>Robert F. Hurley</h3>
+        <div class="pw-area">Management Systems</div>
+      </div>
+      <div class="practice-body">
+        <div class="practice-metrics">
+          <div class="pm-item">
+            <h5>Practitioner Outlets</h5>
+            <p>Harvard Business Review (2006, 2017, 2019); MIT Sloan Management Review; Wall Street Journal; Financial Times; Behavioral Scientist</p>
+          </div>
+          <div class="pm-item">
+            <h5>Executive Education</h5>
+            <p>Columbia Business School High Impact Leadership Program — core faculty for <strong>25+ years</strong>; Duke Corporate Education (3 years); Conference Board</p>
+          </div>
+          <div class="pm-item">
+            <h5>Consulting Footprint</h5>
+            <p>NASA, IBM, GE, Merrill Lynch, Citibank, UBS, Merck, Raytheon, Home Depot, Mercedes-Benz, State Farm, AIG, US Defense Dept, US Treasury</p>
+          </div>
+          <div class="pm-item">
+            <h5>Books &amp; Recognition</h5>
+            <p><em>The Decision to Trust</em> (Jossey-Bass, 2011) — Washington Post Best Leadership Book 2011; endorsed by Bill George (Harvard/Medtronic CEO) and Roderick Kramer (Stanford); Top 100 Thought Leaders on Trust, 2012</p>
+          </div>
+        </div>
+        <div class="practice-verdict"><strong>Assessment:</strong> Strongest overall case for practice impact. Combines a big, portable idea with 25 years of direct executive delivery, a consulting footprint spanning the Fortune 500 and federal government, and a book that reached the C-suite.</div>
+      </div>
+    </div>
+
+    <!-- Aksoy -->
+    <div class="practice-card">
+      <div class="practice-who">
+        <div class="pw-rank">02</div>
+        <h3>Lerzan Aksoy</h3>
+        <div class="pw-area">Marketing</div>
+      </div>
+      <div class="practice-body">
+        <div class="practice-metrics">
+          <div class="pm-item">
+            <h5>Practitioner Outlets</h5>
+            <p>Harvard Business Review; MIT Sloan Management Review (multiple); Journal of Marketing. Work translated into Spanish, Chinese, and Korean.</p>
+          </div>
+          <div class="pm-item">
+            <h5>Executive Education</h5>
+            <p>Filene Research Institute (US credit unions); AMA Academic Council President 2024–25; SERVSIG co-chair</p>
+          </div>
+          <div class="pm-item">
+            <h5>Consulting Footprint</h5>
+            <p>Consumer services firms; financial services; credit union sector. NextGen Disruptive Innovation in Marketing Research Award winner.</p>
+          </div>
+          <div class="pm-item">
+            <h5>Books &amp; Recognition</h5>
+            <p><em>The Wallet Allocation Rule</em> — NY Times Bestseller; endorsed by PwC and industry leaders; 4 other books on customer loyalty. AMA Christopher Lovelock Career Contributions Award 2022.</p>
+          </div>
+        </div>
+        <div class="practice-verdict"><strong>Assessment:</strong> Strong practice impact in marketing. <em>The Wallet Allocation Rule</em> directly challenged how CMOs use NPS and customer satisfaction scores — a practical critique with immediate budget and strategy implications for marketing leaders globally.</div>
+      </div>
+    </div>
+
+    <!-- Pirson -->
+    <div class="practice-card">
+      <div class="practice-who">
+        <div class="pw-rank">03</div>
+        <h3>Michael Pirson</h3>
+        <div class="pw-area">Management Systems</div>
+      </div>
+      <div class="practice-body">
+        <div class="practice-metrics">
+          <div class="pm-item">
+            <h5>Practitioner Outlets</h5>
+            <p>Harvard Business Review; MIT Sloan Management Review; Humanistic Management Journal (founding editor)</p>
+          </div>
+          <div class="pm-item">
+            <h5>Executive Education</h5>
+            <p>UN Principles for Responsible Management Education (PRME) network; business school curriculum reform globally; Center for Humanistic Management (founder)</p>
+          </div>
+          <div class="pm-item">
+            <h5>Consulting Footprint</h5>
+            <p>International consulting on humanistic management; advises organizations on stakeholder governance and purpose-driven business models</p>
+          </div>
+          <div class="pm-item">
+            <h5>Books &amp; Recognition</h5>
+            <p><em>Humanistic Management</em> (Cambridge University Press); multiple books on dignity and trust in business. Work central to the ESG and stakeholder capitalism movements.</p>
+          </div>
+        </div>
+        <div class="practice-verdict"><strong>Assessment:</strong> Influential in the ESG and purpose-driven business movement. His humanistic management framework has shaped how companies think about stakeholder responsibility at a moment when that conversation is central to corporate governance.</div>
+      </div>
+    </div>
+
+    <!-- Hasan -->
+    <div class="practice-card">
+      <div class="practice-who">
+        <div class="pw-rank">04</div>
+        <h3>Iftekhar Hasan</h3>
+        <div class="pw-area">Finance &amp; Business Economics</div>
+      </div>
+      <div class="practice-body">
+        <div class="practice-metrics">
+          <div class="pm-item">
+            <h5>Practitioner Outlets</h5>
+            <p>Journal of Financial Stability (Managing Editor); central bank advisory roles; policy-focused financial research widely read by regulators</p>
+          </div>
+          <div class="pm-item">
+            <h5>Executive Education</h5>
+            <p>Scientific Advisor, Central Bank of Finland; Research Fellow, Wharton Financial Institution Center; IWH Institute (Germany)</p>
+          </div>
+          <div class="pm-item">
+            <h5>Consulting Footprint</h5>
+            <p>Consultant to international organizations and central banks globally. Visiting scholar at numerous central banks and regulatory bodies.</p>
+          </div>
+          <div class="pm-item">
+            <h5>Books &amp; Recognition</h5>
+            <p>325+ publications; 16 books — primarily academic. University Professor (Fordham's highest academic title). Impact concentrated in financial regulation and policy.</p>
+          </div>
+        </div>
+        <div class="practice-verdict"><strong>Assessment:</strong> Very high influence — but on a specific practitioner audience: regulators, policymakers, and central bankers rather than everyday business managers. #1 in scholarly impact; #4 here because his work reaches a narrower slice of "business practice."</div>
+      </div>
+    </div>
+
+    <!-- Gap analysis -->
+    <h3 style="font-family:'EB Garamond',serif; font-size:1.3rem; color:var(--navy); margin:48px 0 20px;">Scholarly Rank vs. Practice Impact: Where They Diverge</h3>
+    <div class="citation-table-wrap">
+      <table class="gap-table">
+        <thead>
+          <tr>
+            <th>Faculty</th>
+            <th>Scholarly Rank</th>
+            <th>Practice Rank</th>
+            <th>The Gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Iftekhar Hasan</strong></td>
+            <td>#1 (~39,900 citations)</td>
+            <td>#4</td>
+            <td>Enormous scholarly lead; practice impact concentrated in financial regulation — not general management</td>
+          </tr>
+          <tr>
+            <td><strong>Robert F. Hurley</strong></td>
+            <td>#2 (15,646 citations)</td>
+            <td>#1</td>
+            <td>Strong in both — rare alignment where the same ideas drove both scholarly and practitioner influence</td>
+          </tr>
+          <tr>
+            <td><strong>Lerzan Aksoy</strong></td>
+            <td>#3 (~12,600 citations)</td>
+            <td>#2</td>
+            <td>Well-balanced; substantial influence in both scholarly and practitioner marketing communities</td>
+          </tr>
+          <tr>
+            <td><strong>W. Raghupathi</strong></td>
+            <td>#4 (~10,800 citations)</td>
+            <td>—</td>
+            <td>High scholarly impact in IT/health analytics; limited direct practitioner footprint in management</td>
+          </tr>
+          <tr>
+            <td><strong>Michael Pirson</strong></td>
+            <td>Not in top citation tier</td>
+            <td>#3</td>
+            <td>Practice impact significantly exceeds citation count — especially timely given ESG/stakeholder trends</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ── CONCLUSIONS ── -->
+  <section class="section" id="conclusions">
+    <div class="section-label navy">Conclusions</div>
+    <h2 class="section-title">Summary Findings</h2>
+    <p class="section-deck">Four observations that follow from the data across both reports.</p>
+    <div class="section-rule"></div>
+
+    <ol class="findings-list">
+      <li><strong>Scholarly and practice impact are genuinely different.</strong> Iftekhar Hasan dominates scholarly citations by a wide margin but his impact is concentrated in financial regulation and policy. Robert Hurley has the broadest and most direct impact on what business managers actually do — combining a crossover idea, executive education at scale, and a deep consulting footprint inside Fortune 500 companies and government agencies.</li>
+      <li><strong>The Gabelli School punches above its weight in practice-oriented research.</strong> Hurley, Aksoy, Pirson, and Kabadayi all have work that has crossed the academic/practitioner divide and shaped real organizational behavior. This is an unusual cluster for a school of Gabelli's size and is partly explained by its location in New York City, which creates direct access to corporate leaders across financial services, media, consulting, and consumer industries.</li>
+      <li><strong>Google Scholar citations systematically undercount practice impact.</strong> Hurley's 2006 HBR article on trust has been cited in healthcare, public administration, finance, and organizational psychology globally — but its greater impact is the thousands of executives who read it in HBR and changed how they lead. That influence is invisible to citation databases. Similarly, Aksoy's <em>Wallet Allocation Rule</em> was read by far more CMOs than could be tracked in any citation database.</li>
+      <li><strong>Profile visibility matters.</strong> Hurley's Google Scholar profile was not publicly accessible until recently; his 15,646 citations were effectively hidden from any prior citation-based analysis of Gabelli faculty. This is a reminder that "most cited" rankings based on Google Scholar represent only the faculty who have opted into that system — not necessarily the faculty with the greatest scholarly impact.</li>
+    </ol>
+
+  </section>
+
+</main>
+
+<footer class="report-footer">
+  <div class="report-footer-inner">
+    <div>
+      <h4>About this report</h4>
+      <p>Independent assessment compiled using publicly available data. Not an official Fordham University or Gabelli School of Business publication. Citation data retrieved June 2026.</p>
+    </div>
+    <div>
+      <h4>Data sources</h4>
+      <p>Google Scholar public profiles · ResearchGate · fordham.edu faculty pages · Harvard Business Review · MIT Sloan Management Review · Wall Street Journal · Financial Times · The Conference Board · Duke Corporate Education · Wikipedia</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.report-nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.report-nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
